@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackMate — Tech Academy & Bootcamp Mentor Bot</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js CDN for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Left -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>TrackMate</h2>
+                    <span>Bootcamp Mentor Bot</span>
+                </div>
+            </div>
+
+            <!-- Student Profile Card -->
+            <div class="profile-card">
+                <div class="avatar">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="user-name-display">Alya Naaz (Siswa)</h4>
+                    <p class="role-badge"><i class="fa-solid fa-code"></i> Fullstack Web Track</p>
+                </div>
+            </div>
+
+            <!-- XP & Streak Metrics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon xp-color">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-val" id="xp-val">50 XP</span>
+                        <span class="stat-lbl">Progress Poin</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon streak-color">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-val" id="streak-val">1 Hari</span>
+                        <span class="stat-lbl">Coding Streak</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Topic Progress Widget -->
+            <div class="widget-card">
+                <div class="widget-header">
+                    <span><i class="fa-solid fa-book-bookmark"></i> Topik Aktif</span>
+                    <button id="btn-change-topic" class="btn-text">Ganti</button>
+                </div>
+                <div class="active-topic-box">
+                    <h3 id="current-topic-display">Python Basics & OOP</h3>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 65%;"></div>
+                    </div>
+                    <small>Level: Intermediate • Modul 3/5</small>
+                </div>
+            </div>
+
+            <!-- GitHub Activity Widget -->
+            <div class="widget-card github-widget">
+                <div class="widget-header">
+                    <span><i class="fa-brands fa-github"></i> GitHub Commit Checker</span>
+                    <span class="pulse-badge green" id="github-badge">Aktif</span>
+                </div>
+                <div class="github-inputs">
+                    <input type="text" id="github-user-input" value="alyaanaazz" placeholder="Username GitHub">
+                    <input type="text" id="github-repo-input" placeholder="Repo (opsional)">
+                    <button id="btn-check-github" class="btn-github"><i class="fa-solid fa-rotate"></i> Cek Commit</button>
+                </div>
+                <div class="github-status-box" id="github-status-result">
+                    <div class="status-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="status-info">
+                        <strong id="github-status-text">Memeriksa commit hari ini...</strong>
+                        <p id="github-msg-text">Repositori: alyaanaazz/portfolio</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <p><i class="fa-solid fa-shield-halved"></i> Powered by Gemini 1.5 Flash</p>
+            </div>
+        </aside>
+
+        <!-- Main Chat Panel -->
+        <main class="chat-area">
+            <!-- Header Chat -->
+            <header class="chat-header">
+                <div class="mentor-info">
+                    <div class="mentor-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div>
+                        <h3>TrackMate AI Mentor</h3>
+                        <p class="status-sub">Online • Siap membimbing belajar & cek progres harian</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-action" id="btn-quick-quiz"><i class="fa-solid fa-brain"></i> Kuis Singkat</button>
+                    <button class="btn-action" id="btn-curriculum-modal"><i class="fa-solid fa-list-check"></i> Silabus</button>
+                </div>
+            </header>
+
+            <!-- Messages Window -->
+            <div class="messages-container" id="messages-list">
+                <!-- Message Assistant Welcome -->
+                <div class="message-wrapper assistant">
+                    <div class="avatar-msg"><i class="fa-solid fa-robot"></i></div>
+                    <div class="message-bubble">
+                        <div class="msg-author">TrackMate Mentor</div>
+                        <div class="msg-content">
+                            Halo **Alya**! 👋 Selamat datang di **TrackMate Mentor Bot**!
+                            
+                            Saya adalah mentor AI pribadimu untuk membantu belajar bootcamp & akademi teknologi. Saat ini kamu sedang mempelajari topik **Python Basics & OOP**.
+
+                            Apa yang ingin kamu bahas hari ini? 
+                            - ❓ Tanya penjelasan konsep coding
+                            - 🧠 Coba kuis harian untuk tambah XP
+                            - 🐙 Cek status commit GitHub kamu hari ini!
+                        </div>
+                        <div class="msg-time">Baru saja</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestion Quick Pills -->
+            <div class="quick-pills">
+                <button class="pill-btn" onclick="sendQuickMessage('Jelaskan konsep Class dan Inheritance di Python!')">💡 Class & Inheritance Python</button>
+                <button class="pill-btn" onclick="sendQuickMessage('Bagaimana cara integrasi REST API di FastAPI?')">⚡ REST API FastAPI</button>
+                <button class="pill-btn" onclick="sendQuickMessage('Beri saya saran latihan soal coding hari ini!')">📝 Latihan Soal</button>
+                <button class="pill-btn" onclick="checkGitHubCommitsNow()">🐙 Cek Commit Hari Ini</button>
+            </div>
+
+            <!-- Input Box -->
+            <footer class="chat-input-area">
+                <form id="chat-form">
+                    <input type="text" id="user-input" placeholder="Ketik pertanyaan coding atau update progres belajarmu..." autocomplete="off">
+                    <button type="submit" id="btn-send"><i class="fa-solid fa-paper-plane"></i> Kirim</button>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Topic & Curriculum Modal -->
+    <div class="modal-overlay" id="modal-curriculum">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-book-open"></i> Silabus Bootcamp & Pilih Topik</h3>
+                <button class="modal-close" id="close-modal-curriculum">&times;</button>
+            </div>
+            <div class="modal-body" id="topics-list-container">
+                <!-- Topics populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Quiz Modal -->
+    <div class="modal-overlay" id="modal-quiz">
+        <div class="modal-content quiz-modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-award"></i> Daily Knowledge Check (+25 XP)</h3>
+                <button class="modal-close" id="close-modal-quiz">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="quiz-topic-tag" id="quiz-topic-label">Python Basics & OOP</div>
+                <h4 class="quiz-question" id="quiz-question-text">Loading pertanyaan kuis...</h4>
+                <div class="quiz-options" id="quiz-options-container">
+                    <!-- Options populated via JS -->
+                </div>
+                <div class="quiz-feedback hidden" id="quiz-feedback-box">
+                    <p id="quiz-feedback-text"></p>
+                    <small id="quiz-explanation-text"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/curriculum.js"></script>
+    <script src="js/github.js"></script>
+</body>
+</html>
